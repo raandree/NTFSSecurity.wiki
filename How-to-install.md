@@ -1,3 +1,7 @@
+## Downloading the latest bits
+Download the latest release from [here](https://github.com/raandree/NTFSSecurity/releases). 
+
+## Installation
 Installing a PowerShell module means just copying the files into either
 
 * C:\Users\<username>\Documents\WindowsPowerShell\Modules
