@@ -1,5 +1,17 @@
-## Downloading the latest bits
-Download the latest release from [here](https://github.com/raandree/NTFSSecurity/releases). 
+## Download the latest version from GitHub
+Download the latest release from [the releases section](https://github.com/raandree/NTFSSecurity/releases). 
+
+## Download the latest version from the [PowerShell Gallery](https://www.powershellgallery.com/packages/NTFSSecurity)
+You can look up the latest version directly from PowerShell...
+``` PowerShell
+Find-Module -Name NTFSSecurity
+```
+
+...and also install it from there
+``` PowerShell
+Install-Module -Name NTFSSecurity
+```
+
 
 ## Installation
 Installing a PowerShell module means just copying the files into either
