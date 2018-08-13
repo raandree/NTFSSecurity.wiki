@@ -1,3 +1,5 @@
+* 4.2.4
+** Bug Fixes
 * 4.2.3 
 ** Added Cmdlet Get-FileHash2 
 ** Bug Fixes 
