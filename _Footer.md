@@ -1,0 +1,1 @@
+This wiki is generated from the [Docs](https://github.com/raandree/NTFSSecurity/tree/master/Docs) folder of the repository. To change a page, edit its file there; changes made in the wiki are overwritten.
