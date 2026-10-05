@@ -31,10 +31,10 @@ Most cmdlets accept either `-Path` or `-SecurityDescriptor`:
   several changes and write them in one step.
 
 When you pass a security descriptor to `Add-NTFSAccess`, `Remove-NTFSAccess`,
-`Add-NTFSAudit`, or `Remove-NTFSAudit`, also specify `-AppliesTo` or the
-`-InheritanceFlags` and `-PropagationFlags` parameters. Without them,
-PowerShell cannot choose between the two security descriptor parameter sets
-and reports that the parameter set cannot be resolved.
+`Add-NTFSAudit`, or `Remove-NTFSAudit` without `-AppliesTo`, the cmdlet uses
+the `-InheritanceFlags` and `-PropagationFlags` parameters and their defaults,
+as it does for a path. Before 5.0.0, such a command failed, because PowerShell
+couldn't choose between the two security descriptor parameter sets.
 
 ## Accounts
 
@@ -126,11 +126,13 @@ entries:
 - `Enable-NTFSAccessInheritance` restores inheritance and keeps the explicit
   entries unless you use `-RemoveExplicitAccessRules`.
 - `Get-NTFSInheritance` and `Set-NTFSInheritance` read and set both
-  settings at once. Unlike the dedicated cmdlets, `Set-NTFSInheritance`
-  removes the inherited access entries when it turns access inheritance off,
-  and removes the explicit audit entries when it turns audit inheritance on.
+  settings at once. Like the dedicated cmdlets without their switches,
+  `Set-NTFSInheritance` keeps the entries; before 5.0.0, it removed the
+  inherited access entries when it turned access inheritance off, and the
+  explicit audit entries when it turned audit inheritance on.
   The audit equivalents of the dedicated cmdlets are
-  `Disable-NTFSAuditInheritance` and `Enable-NTFSAuditInheritance`.
+  `Disable-NTFSAuditInheritance` and `Enable-NTFSAuditInheritance`, with
+  the switches `-RemoveInheritedAuditRules` and `-RemoveExplicitAuditRules`.
 
 ### The AppliesTo parameter
 
@@ -188,9 +190,9 @@ The access, audit, inheritance, owner, and security descriptor cmdlets enable
 these privileges automatically while they run and disable the ones they
 enabled when they finish. If a privilege cannot be enabled, the cmdlet
 continues without it. You can turn this behavior off with the
-`EnablePrivileges` module setting. The inheritance cmdlets are an exception:
-they always try to enable the privileges, and when `EnablePrivileges` is
-`$false`, they leave them enabled.
+`EnablePrivileges` module setting. Before 5.0.0, the inheritance cmdlets were
+an exception: they always tried to enable the privileges, and when
+`EnablePrivileges` was `$false`, they left them enabled.
 
 `Enable-Privileges` enables the four privileges for the current PowerShell
 process until you run `Disable-Privileges` or close the session.
@@ -199,7 +201,8 @@ state.
 
 When reading or changing an item fails with an access-denied error, most of
 these cmdlets make the current user the owner of the item, retry, and then
-restore the previous owner. This requires the privileges above.
+restore the previous owner, also when the retry fails. Before 5.0.0, a failed
+retry left the current user as the owner. This requires the privileges above.
 
 Reading or changing audit entries always requires the Security privilege.
 Without it, the audit cmdlets fail, and `Get-NTFSEffectiveAccess` warns that
@@ -231,7 +234,7 @@ the AlphaFS objects that the `*-Item2` cmdlets return.
 | --- | --- | --- | --- |
 | `Owner` | Property | Files and folders | The owner of the item. |
 | `IsInheritanceBlocked` | Property | Files and folders | `$true` if the item does not inherit access entries. |
-| `LengthOnDisk` | Property | Files | The file size rounded up to whole clusters of the volume. `Size` is an alias. |
+| `LengthOnDisk` | Property | Files | The file size rounded up to whole clusters of the volume. Before 5.0.0, `Size` was an alias. |
 | `EnableInheritance()` | Method | Files and folders | Turns on access inheritance. |
 | `DisableInheritance()` | Method | Files and folders | Turns off access inheritance. Pass `$false` to drop the inherited entries instead of copying them. |
 | `GetHash()` | Method | Files | Returns the SHA1 hash of the file as a hexadecimal string. |

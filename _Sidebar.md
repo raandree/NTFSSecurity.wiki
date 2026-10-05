@@ -2,6 +2,7 @@
 
 - [Concepts](Concepts)
 - [Examples](Examples)
+- [Frequently asked questions](FAQ)
 - [Version history](Version-History)
 
 ### Cmdlets

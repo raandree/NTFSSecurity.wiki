@@ -38,8 +38,8 @@ Install the module from the
 Install-Module -Name NTFSSecurity
 ```
 
-To try a prerelease of the next version, such as `5.0.0-rc1`, add
-`-AllowPrerelease`. A prerelease is for testing; don't use it in production.
+To try a prerelease of the next version, add `-AllowPrerelease`. A
+prerelease is for testing; don't use it in production.
 
 You can also install a release without the PowerShell Gallery. Download
 `NTFSSecurity.zip` from the
@@ -72,7 +72,8 @@ Get-NTFSAccess -Path C:\Windows
 
 Read [Concepts](Concepts) for the background and [Examples](Examples)
 for common tasks. Every cmdlet has a reference page with all parameters and
-examples; see the [cmdlet list](#cmdlets).
+examples; see the [cmdlet list](#cmdlets). The [FAQ](FAQ) answers
+questions that come up again and again.
 
 ## Cmdlets
 

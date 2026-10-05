@@ -149,7 +149,7 @@ You can pipe the security descriptors that `Get-NTFSSecurityDescriptor` returns 
 
 ## OUTPUTS
 
-### System.Object
+### Security2.FileSystemInheritanceInfo
 
 By default this cmdlet returns no output. With `-PassThru` it writes one `Security2.FileSystemInheritanceInfo` object per item, which reports the `AccessInheritanceEnabled` and `AuditInheritanceEnabled` state after the change.
 
@@ -160,6 +160,10 @@ When the module setting `EnablePrivileges` is `$true` (the default in the `Priva
 Blocking access inheritance requires permission to change the DACL of the item, which the owner of an item always has. If the descriptor cannot be opened, the cmdlet takes ownership of the item, applies the change, and sets the previous owner back. That fallback only succeeds when the account can take ownership of the item and restore the original owner; otherwise the cmdlet writes an error and continues with the next item.
 
 A path that does not exist produces a non-terminating error and the cmdlet continues with the remaining paths.
+
+Before 5.0.0, the cmdlet enabled the privileges even when `EnablePrivileges` was `$false`, and left them enabled.
+
+Before 5.0.0, `-PassThru` returned the unchanged state of an item also when the change failed, and stopped the command when the item could not be read.
 
 ## RELATED LINKS
 
